@@ -38,7 +38,8 @@ git -C "$scratch" init -q
 git -C "$scratch" fetch --no-tags --depth=1 https://github.com/leftlive/signal99.git "$revision"
 test "$(git -C "$scratch" rev-parse FETCH_HEAD)" = "$revision"
 git -C "$scratch" archive --output="$scratch/source.tar" "$revision" \
-    LICENSE package.json package-lock.json apps/server apps/web packages skills/signal99
+    LICENSE package.json package-lock.json apps/server apps/web packages skills/signal99 \
+    scripts/fixtures/kiro-acp.mjs
 tar -xf "$scratch/source.tar" -C "$scratch"
 cp -R "$plugin/crew-app" "$scratch/crew-app"
 (
