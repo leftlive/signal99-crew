@@ -39,7 +39,7 @@ git -C "$scratch" fetch --no-tags --depth=1 https://github.com/leftlive/signal99
 test "$(git -C "$scratch" rev-parse FETCH_HEAD)" = "$revision"
 git -C "$scratch" archive --output="$scratch/source.tar" "$revision" \
     LICENSE package.json package-lock.json apps/server apps/web packages skills/signal99 \
-    scripts/fixtures/kiro-acp.mjs
+    scripts/fixtures/kiro-acp.mjs scripts/audit-release.mjs
 tar -xf "$scratch/source.tar" -C "$scratch"
 cp -R "$plugin/crew-app" "$scratch/crew-app"
 (
@@ -52,4 +52,14 @@ cp -R "$plugin/crew-app" "$scratch/crew-app"
 
 cp -R "$scratch/crew-app/dist/dan-prototype/signal99" "$output/signal99"
 tar -czf "$output/signal99-crew.tar.gz" -C "$output" signal99
-printf '%s\n' "$output/signal99" "$output/signal99-crew.tar.gz"
+node "$scratch/scripts/audit-release.mjs" "$output/signal99-crew.tar.gz"
+node --input-type=module - "$output" <<'JS'
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+const output = process.argv[2];
+const name = "signal99-crew.tar.gz";
+const digest = createHash("sha256").update(readFileSync(join(output, name))).digest("hex");
+writeFileSync(join(output, "SHA256SUMS"), `${digest}  ${name}\n`);
+JS
+printf '%s\n' "$output/signal99" "$output/signal99-crew.tar.gz" "$output/SHA256SUMS"
