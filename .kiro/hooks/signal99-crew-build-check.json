@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "signal99-crew-build-check-after-spec-task",
+      "description": "After a spec task finishes, build the plugin against the pinned core into a fresh temporary directory; build.sh runs the Crew backend and stdio smoke check. Never pages, never calls a model.",
+      "trigger": "PostTaskExec",
+      "action": { "type": "command", "command": "sh -c './build.sh \"$(mktemp -d)/out\"'" },
+      "timeout": 900
+    }
+  ]
+}

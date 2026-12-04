@@ -1,0 +1,16 @@
+{
+  "name": "signal99-crew-dev",
+  "description": "Development profile for the SIGNAL-99 Kiro Crew plugin. Edits the plugin source and its docs; core changes belong in the core repository.",
+  "prompt": "You are a coding assistant working on the SIGNAL-99 Kiro Crew plugin repository. Follow the steering files, especially crew-plugin.md. Build and check with ./build.sh into a fresh directory.",
+  "tools": ["read", "write", "shell"],
+  "includeMcpJson": false,
+  "permissions": {
+    "rules": [
+      { "capability": "fs_read", "effect": "allow" },
+      { "capability": "fs_write", "match": ["crew-app/**", "README.md", "build.sh"], "effect": "allow" },
+      { "capability": "fs_write", "match": ["dist/**", "**/node_modules/**"], "effect": "deny" },
+      { "capability": "shell", "match": ["git status*", "git diff*", "ls*", "cat *", "./build.sh *"], "effect": "allow" },
+      { "capability": "mcp", "effect": "deny" }
+    ]
+  }
+}

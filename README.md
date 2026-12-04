@@ -20,6 +20,10 @@ The manifest requires Kiro Crew 0.14.1 or later on macOS or Linux.
 Kiro Crew 0.14.1 with App Kit SDK level 20 is the compatibility baseline.
 Use Node.js 24 LTS. The app also supports Node.js 22.12+ on the 22.x line.
 
+## Kiro project files
+
+`.kiro/` holds the Kiro steering, specs, development agent and hook used to build SIGNAL-99. The specs and the core steering are copied from the pinned [core repository revision](https://github.com/leftlive/signal99/tree/d82df6bb68081105f87e93c3f004f385dafb8a47/.kiro); `crew-plugin.md`, the `signal99-crew-dev` agent and the build-check hook are specific to this plugin repository.
+
 ## Build and package
 
 Clone this repository, select the exact Node version in `.nvmrc`, and
