@@ -34,7 +34,7 @@ The prototype uses the `dan-prototype` channel and chat slot `signal99-pager-dan
 
 If the pager chat is unavailable, check that SIGNAL-99 is enabled and trusted in Crew. Crew tries its configured nvm default before its launch PATH. If the App log reports an unsupported version, choose Node 24 in the nvm profile Crew uses (for example `nvm install 24` and `nvm alias default 24`) or launch Crew with Node 24 on PATH when no nvm default is configured. Restart Crew, then enable the App. The stdio launcher uses the same executable as the App backend. Ordinary and Worker agents receive no pager tools from the App.
 
-The [shared Skill](https://github.com/leftlive/signal99/blob/1fc4e11a551a436bbcf9a856a0ddd8e4eb40b3c4/skills/signal99/SKILL.md) also supports gateway-host authorization. A full package includes a release manifest for the optional native Mac Receiver. Follow the system approval prompt if macOS blocks the first launch.
+The [shared Skill](https://github.com/leftlive/signal99/blob/f80341d8885ba6f7c56b94894b6719a58cc8e8e4/skills/signal99/SKILL.md) also supports gateway-host authorization. A full package includes a release manifest for the optional native Mac Receiver. Follow the system approval prompt if macOS blocks the first launch.
 
 The backend binds to loopback on Crew's assigned `PORT`. It stores pages under Crew's App data directory and writes a private, per-start credential with the current backend port. The MCP rereads the connection for every call. A stale direct receiver URL needs the current port. Use the Crew app origin for normal use.
 

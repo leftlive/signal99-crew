@@ -24,7 +24,7 @@ Use Node.js 24 LTS. The app also supports Node.js 22.12+ on the 22.x line.
 
 Clone this repository, select the exact Node version in `.nvmrc`, and
 run `./build.sh`. It fetches the pinned
-[SIGNAL-99 core source](https://github.com/leftlive/signal99/tree/1fc4e11a551a436bbcf9a856a0ddd8e4eb40b3c4)
+[SIGNAL-99 core source](https://github.com/leftlive/signal99/tree/f80341d8885ba6f7c56b94894b6719a58cc8e8e4)
 and uses its lockfile, web app, service, protocol packages and shared
 Skill. The plugin source in this repository is used for the build. The
 script runs the Crew backend and stdio smoke check before producing
@@ -37,4 +37,4 @@ verifies the core revision. Publish the archive and its SHA-256 in this
 repository's matching release. Local builds without the manifest support
 the Crew and browser receivers.
 
-[MIT license](LICENSE) · [Media provenance](https://github.com/leftlive/signal99/blob/1fc4e11a551a436bbcf9a856a0ddd8e4eb40b3c4/docs/media-provenance.md)
+[MIT license](LICENSE) · [Media provenance](https://github.com/leftlive/signal99/blob/f80341d8885ba6f7c56b94894b6719a58cc8e8e4/docs/media-provenance.md)
